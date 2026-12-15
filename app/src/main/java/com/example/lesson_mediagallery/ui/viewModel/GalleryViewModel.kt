@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.update
 
 // ViewModel хранит список добавленных фотографий при поворотах экрана и переходах между сеткой и пейджером
 class GalleryViewModel : ViewModel() {
-
     private var nextId = 1L
 
     private val _photos = MutableStateFlow<List<GalleryPhoto>>(emptyList())

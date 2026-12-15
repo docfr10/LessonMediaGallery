@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- TODO (Лайв-шаг 3): Добавить разрешение android.permission.CAMERA и необязательную фичу камеры -->
+    <!--Разрешение на использование камеры(приложения)-->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!--Разрешение на использование камеры(физического модуля камеры)-->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -25,8 +30,16 @@
             </intent-filter>
         </activity>
 
-        <!-- TODO (Лайв-шаг 2): Зарегистрировать FileProvider для безопасной выдачи временного Uri камере -->
-
+        <!--Регистрируем file-provider, который будет получать доступ к последним сделанным фото-->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileProvider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_path" />
+        </provider>
     </application>
 
 </manifest>
