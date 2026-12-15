@@ -7,6 +7,7 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import java.io.File
 
 // Объект для добавления новых фото в системную папку приложения
@@ -43,4 +44,25 @@ object CameraMediaHelper {
         )
         context.startActivity(intent)
     }
+
+    // Поделиться фотографией через Intent
+    fun sharePhoto(context: Context, uriString: String) {
+        val imageUri = uriString.toUri()
+
+        val shareIntent = Intent(Intent.ACTION_SEND)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply {
+                type = "images/*"
+                putExtra(Intent.EXTRA_STREAM, imageUri)
+            }
+
+        context.startActivity(
+            Intent.createChooser(
+                shareIntent, "Поделиться через"
+            )
+        )
+    }
 }
+
+
+
+

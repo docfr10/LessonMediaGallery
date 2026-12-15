@@ -1,7 +1,6 @@
 package com.example.lesson_mediagallery.ui
 
 import android.Manifest
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -198,12 +197,7 @@ fun GalleryApp(
                     photos = photos,
                     initialPhotoId = route.initialPhotoId,
                     onSharePhotoClick = { uriString ->
-                        // TODO (Лайв-шаг 4): Отправить изображение через системный Sharesheet (ACTION_SEND image/*)
-                        Toast.makeText(
-                            context,
-                            "Лайв-шаг 4: Поделиться $uriString",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        CameraMediaHelper.sharePhoto(context, uriString)
                     },
                     onDeletePhotoClick = galleryViewModel::removePhoto,
                     onEmptyGalleryBack = { navController.popBackStack() }
